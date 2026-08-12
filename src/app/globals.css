@@ -1,26 +1,491 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   Execovate Technologies — Design System
+   Tailwind v4 CSS-first theme. Tokens here are the single source of truth.
+   ========================================================================== */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* --- Brand: teal ------------------------------------------------------- */
+  /* 400 is the brand primary (#70D6D1). 600–800 exist because the brand tone
+     itself never reaches contrast on white — use those for text and links. */
+  --color-brand-50: #eefbfa;
+  --color-brand-100: #d4f5f3;
+  --color-brand-200: #abeae6;
+  --color-brand-300: #8ae0dc;
+  --color-brand-400: #70d6d1;
+  --color-brand-500: #43bdb8;
+  --color-brand-600: #2b9c98;
+  --color-brand-700: #217b78;
+  --color-brand-800: #1e615f;
+  --color-brand-900: #1b4e4c;
+  --color-brand-950: #0a2c2c;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* --- Brand: steel / slate --------------------------------------------- */
+  /* 400 is the brand secondary (#6B8EAD). 950 is the deep dark (#0B1220). */
+  --color-steel-50: #f4f7fa;
+  --color-steel-100: #e6edf4;
+  --color-steel-200: #cbd9e6;
+  --color-steel-300: #a4bcd2;
+  --color-steel-400: #6b8ead;
+  --color-steel-500: #517290;
+  --color-steel-600: #405b74;
+  --color-steel-700: #35485c;
+  --color-steel-800: #293846;
+  --color-steel-900: #1a2533;
+  --color-steel-950: #0b1220;
+
+  /* --- Neutrals ---------------------------------------------------------- */
+  --color-ink: #111827;
+  --color-ink-soft: #374151;
+  --color-canvas: #ffffff;
+  --color-canvas-muted: #f8f9fa;
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Display sizes use a tighter tracking + leading ramp than Tailwind's
+     defaults, which are tuned for body copy and look loose at hero scale.
+     Each step interpolates between a 390px and a 1440px viewport, so a
+     heading needs one class rather than a breakpoint chain. */
+  --text-display-sm: clamp(1.75rem, 1.5643rem + 0.7619vw, 2.25rem);
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.022em;
+  --text-display-md: clamp(2rem, 1.6286rem + 1.5238vw, 3rem);
+  --text-display-md--line-height: 1.06;
+  --text-display-md--letter-spacing: -0.026em;
+  --text-display-lg: clamp(2.375rem, 1.7714rem + 2.4762vw, 4rem);
+  --text-display-lg--line-height: 1.03;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-xl: clamp(2.75rem, 1.8214rem + 3.8095vw, 5.25rem);
+  --text-display-xl--line-height: 0.99;
+  --text-display-xl--letter-spacing: -0.034em;
+  --text-display-2xl: clamp(3.25rem, 1.8571rem + 5.7143vw, 7rem);
+  --text-display-2xl--line-height: 0.95;
+  --text-display-2xl--letter-spacing: -0.038em;
+
+  /* Titles sit between display and body: section sub-heads, card headings,
+     pull quotes. Same fluid treatment, looser leading because they wrap. */
+  --text-title-2xs: clamp(1.1875rem, 1.1179rem + 0.2857vw, 1.375rem);
+  --text-title-2xs--line-height: 1.32;
+  --text-title-2xs--letter-spacing: -0.014em;
+  --text-title-xs: clamp(1.25rem, 1.1571rem + 0.381vw, 1.5rem);
+  --text-title-xs--line-height: 1.36;
+  --text-title-xs--letter-spacing: -0.012em;
+  --text-title-sm: clamp(1.5rem, 1.4071rem + 0.381vw, 1.75rem);
+  --text-title-sm--line-height: 1.28;
+  --text-title-sm--letter-spacing: -0.016em;
+  --text-title-md: clamp(1.625rem, 1.5321rem + 0.381vw, 1.875rem);
+  --text-title-md--line-height: 1.2;
+  --text-title-md--letter-spacing: -0.018em;
+  --text-title-lg: clamp(1.75rem, 1.6107rem + 0.5714vw, 2.125rem);
+  --text-title-lg--line-height: 1.15;
+  --text-title-lg--letter-spacing: -0.02em;
+  --text-title-xl: clamp(1.875rem, 1.6429rem + 0.9524vw, 2.5rem);
+  --text-title-xl--line-height: 1.12;
+  --text-title-xl--letter-spacing: -0.022em;
+
+  /* --- Motion ------------------------------------------------------------ */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* --- Radii / shadows --------------------------------------------------- */
+  --radius-4xl: 1.75rem;
+  --radius-5xl: 2.25rem;
+
+  --shadow-elevate:
+    0 1px 2px -1px rgb(11 18 32 / 0.08), 0 4px 16px -4px rgb(11 18 32 / 0.06),
+    0 24px 48px -24px rgb(11 18 32 / 0.12);
+  --shadow-elevate-lg:
+    0 1px 2px -1px rgb(11 18 32 / 0.1), 0 8px 24px -6px rgb(11 18 32 / 0.08),
+    0 40px 80px -32px rgb(11 18 32 / 0.16);
+  --shadow-glow: 0 0 0 1px rgb(112 214 209 / 0.24), 0 0 48px -8px rgb(112 214 209 / 0.28);
+
+  /* --- Keyframes --------------------------------------------------------- */
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-cue: cue 2.6s var(--ease-in-out-quint) infinite;
+  --animate-trace: trace 4.2s linear infinite;
+  --animate-accordion-open: accordion-open 0.42s var(--ease-out-quint);
+  --animate-accordion-close: accordion-close 0.32s var(--ease-out-quint);
+
+  /* Radix measures the panel and exposes the height as a custom property. */
+  @keyframes accordion-open {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+  }
+
+  @keyframes accordion-close {
+    from {
+      height: var(--radix-accordion-content-height);
+      opacity: 1;
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -3%, 0) scale(1.04);
+    }
+  }
+
+  /* Signal travelling along a horizontal connector. */
+  @keyframes trace {
+    from {
+      transform: translate3d(-100%, 0, 0);
+    }
+    to {
+      transform: translate3d(100%, 0, 0);
+    }
+  }
+
+  /* Travelling bar inside the hero scroll cue track. */
+  @keyframes cue {
+    0% {
+      transform: translate3d(0, -120%, 0);
+    }
+    55%,
+    100% {
+      transform: translate3d(0, 120%, 0);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lets components opt into reduced-motion-only or motion-only branches
+   declaratively instead of duplicating media queries. */
+@custom-variant reduce-motion (@media (prefers-reduced-motion: reduce));
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: --alpha(var(--color-steel-950) / 8%);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    /* Instrument Sans ships proportional figures; tabular reads better in the
+       metric counters and phone numbers used throughout the site. */
+    font-variant-numeric: proportional-nums;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-400);
+    color: var(--color-steel-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Dark surfaces need the lighter tone to stay visible against #0B1220. */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-brand-400);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+/* Eyebrow / kicker label — the recurring mono micro-label used above headings. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Serif italic accent for emphasised words inside display headlines. */
+@utility accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Hairline dividers that read as precision rather than as borders. */
+@utility rule-hairline {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    --alpha(var(--color-steel-950) / 12%) 12%,
+    --alpha(var(--color-steel-950) / 12%) 88%,
+    transparent
+  );
+  height: 1px;
+}
+
+@utility rule-hairline-dark {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    --alpha(var(--color-brand-400) / 22%) 12%,
+    --alpha(var(--color-brand-400) / 22%) 88%,
+    transparent
+  );
+  height: 1px;
+}
+
+/* Engineering grid used behind dark sections. */
+@utility grid-blueprint {
+  background-image:
+    linear-gradient(to right, --alpha(var(--color-brand-400) / 7%) 1px, transparent 1px),
+    linear-gradient(to bottom, --alpha(var(--color-brand-400) / 7%) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility grid-blueprint-light {
+  background-image:
+    linear-gradient(to right, --alpha(var(--color-steel-950) / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, --alpha(var(--color-steel-950) / 5%) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Masks a decorative layer so it fades out instead of ending on a hard edge. */
+@utility mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+/* Text clipped to a gradient — used sparingly, only on dark. */
+@utility text-gradient-brand {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-200) 0%,
+    var(--color-brand-400) 42%,
+    var(--color-steel-300) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Screen-reader-only, plus a focusable variant for the skip link. */
+@utility sr-only-focusable {
+  &:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   Animation entry states
+   Scroll-revealed elements start hidden, but only where motion is welcome.
+   Gating this on the media query rather than a boot script means the hidden
+   state is correct at first paint with no flash and no inline JavaScript; the
+   `noscript` override in the root layout covers scripting being unavailable.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-animate] {
+    will-change: transform, opacity;
+  }
+
+  [data-animate="fade-up"] {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+  }
+
+  [data-animate="fade"] {
+    opacity: 0;
+  }
+
+  [data-animate="clip-up"] > * {
+    transform: translate3d(0, 110%, 0);
+  }
+
+  [data-animate="scale-in"] {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  /* Schematics assemble: connectors draw themselves, then nodes land. Hidden
+     here rather than in JS so the first paint is already correct. */
+  [data-schematic] [data-node],
+  [data-schematic] [data-draw] {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Splash gate
+   The splash overlay is server-rendered, so a cold visit paints the splash
+   rather than the page behind it. `data-splash` is only ever set by the head
+   gate script, which means repeat visits, reduced-motion and deep links never
+   paint the overlay at all. The navbar keeps its full layout throughout — only
+   its logo's opacity is borrowed — so the handoff cannot shift anything.
+   ========================================================================== */
+
+[data-splash-overlay] {
+  display: none;
+}
+
+html[data-splash] {
+  /* Matches how Lenis locks scrolling; `scrollbar-gutter: stable` above keeps
+     the gutter reserved, so nothing reflows when the lock lifts. */
+  overflow: clip;
+}
+
+html[data-splash] [data-splash-overlay] {
+  display: block;
+}
+
+/* The splash owns the only visible lockup until the flight lands. */
+html[data-splash] [data-navbar-logo] {
+  opacity: 0;
+}
+
+/* The rest of the bar arrives while the logo is still travelling. A fade rather
+   than a move: a transform on the nav would make it the containing block for the
+   mega panel for as long as it settled. */
+[data-navbar-chrome] {
+  transition: opacity 0.7s var(--ease-out-expo);
+}
+
+[data-navbar-chrome="nav"] {
+  transition-delay: 0.1s;
+}
+
+[data-navbar-chrome="actions"] {
+  transition-delay: 0.18s;
+}
+
+[data-navbar-chrome="strip"] {
+  transition-delay: 0.26s;
+}
+
+html[data-splash="pending"] [data-navbar-chrome] {
+  opacity: 0;
+  /* Instant, so the hidden state is simply how the bar starts out. */
+  transition-duration: 0s;
+}
+
+/* ==========================================================================
+   Lenis smooth scroll
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-animate],
+  [data-animate] > *,
+  [data-schematic] [data-node],
+  [data-schematic] [data-draw] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
 }

@@ -24,6 +24,10 @@
 .DS_Store
 *.pem
 
+# local QA artefacts (review screenshots, browser tooling output)
+/.review
+/.playwright-mcp
+
 # debug
 npm-debug.log*
 yarn-debug.log*
